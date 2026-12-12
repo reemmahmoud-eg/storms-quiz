@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لعبة درس العواصف · خامس ابتدائي</title>
+<meta name="description" content="لعبة على درس العواصف لخامس ابتدائي: تسعة عشر سؤالًا، إجابة واحدة صحيحة لكل سؤال، والنتيجة في الآخر.">
+<link rel="stylesheet" href="fonts-kufi.css">
+<link rel="stylesheet" href="fonts-naskh.css">
+<style>
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--st-cream); color: var(--st-ink); font-family: var(--st-naskh); -webkit-text-size-adjust: 100%; }
+
+/* Her pack's surface, type and palette. */
+:root {
+    --st-cream: #fbf5e9;
+    --st-surface: #fffdf6;
+    --st-teal: #12403f;
+    --st-ink: #1b2a2a;
+    --st-gold: #c9922e;
+    --st-rule: #e2ded2;
+    --st-red: #a8261c;
+    --st-kufi: "Storms Kufi", "Noto Kufi Arabic", "Dubai", system-ui, sans-serif;
+    --st-naskh: "Storms Naskh", "Noto Naskh Arabic", "Geeza Pro", "Times New Roman", serif;
+    background: var(--st-cream);
+    color: var(--st-ink);
+    font-family: var(--st-naskh);
+}
+
+.card { max-width: 720px; margin: 0 auto; padding: 24px 24px 44px; }
+
+.head, .closing { width: 100%; max-width: 640px; margin-inline: auto; }
+
+.head { display: flex; flex-direction: column; gap: 18px; padding-bottom: 18px; border-bottom: 1.5px solid var(--st-teal); }
+
+.head h1 {
+    font-family: var(--st-kufi);
+    font-weight: 700;
+    letter-spacing: normal;
+    color: var(--st-teal);
+}
+
+.fact {
+    font-family: var(--st-kufi);
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--st-teal);
+    opacity: 0.75;
+}
+
+.intro {
+    font-family: var(--st-naskh);
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--st-ink);
+}
+
+.closing {
+    font-family: var(--st-kufi);
+    font-size: 11px;
+    color: var(--st-ink);
+    opacity: 0.55;
+}
+
+.storms,
+.storms *,
+.storms *::before,
+.storms *::after { box-sizing: border-box; }
+
+.storms {
+    max-width: 640px;
+    margin: 26px auto 0;
+    font-family: var(--st-naskh);
+    color: var(--st-ink);
+}
+
+/* Gold pill, the same shape as the pack cover's badges. */
+.storms-badge {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: var(--st-gold);
+    color: #1b2a2a;
+    font-family: var(--st-kufi);
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.storms-lead {
+    margin: 0 0 20px;
+    font-size: 16px;
+    line-height: 1.95;
+}
+
+.storms-primary,
+.storms-secondary,
+.storms-buy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-family: var(--st-kufi);
+    font-weight: 600;
+    font-size: 16px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.storms-primary {
+    border: 1.5px solid var(--st-teal);
+    background: var(--st-teal);
+    color: var(--st-cream);
+}
+
+.storms-primary:hover { background: #0d3130; border-color: #0d3130; }
+
+.storms-secondary {
+    margin-top: 22px;
+    border: 1.5px solid var(--st-teal);
+    background: transparent;
+    color: var(--st-teal);
+}
+
+.storms-secondary:hover { background: rgba(18, 64, 63, 0.06); }
+
+.storms-primary:focus-visible,
+.storms-secondary:focus-visible,
+.storms-buy:focus-visible,
+.storms-option:focus-visible {
+    outline: 2px solid var(--st-teal);
+    outline-offset: 3px;
+}
+
+/* Progress */
+.storms-progress { margin-bottom: 18px; }
+
+.storms-progress-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.storms-count,
+.storms-score-live {
+    font-family: var(--st-kufi);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--st-teal);
+}
+
+.storms-score-live { opacity: 0.6; }
+
+.storms-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: #e7e0d2;
+    overflow: hidden;
+}
+
+.storms-bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--st-teal);
+    transition: width 220ms ease;
+}
+
+/* Question */
+.storms-section {
+    margin: 0 0 8px;
+    font-family: var(--st-kufi);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--st-gold);
+}
+
+.storms-question {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.storms-chip {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-top: 4px;
+    border-radius: 7px;
+    background: var(--st-teal);
+    color: var(--st-cream);
+    font-family: var(--st-kufi);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.storms-prompt {
+    margin: 0;
+    font-family: var(--st-naskh);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.75;
+    color: var(--st-ink);
+}
+
+/* Options */
+.storms-options {
+    display: grid;
+    gap: 10px;
+}
+
+.storms-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 14px;
+    border: 1px solid var(--st-rule);
+    border-radius: 14px;
+    background: var(--st-surface);
+    color: var(--st-ink);
+    font-family: var(--st-naskh);
+    font-size: 17px;
+    line-height: 1.7;
+    text-align: start;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 120ms ease, background-color 120ms ease, opacity 120ms ease;
+}
+
+.storms-option:hover { border-color: #c9c2b0; }
+
+.storms-option.is-muted { opacity: 0.55; }
+
+.storms-option.is-correct {
+    border-color: var(--st-teal);
+    background: #e9efe8;
+    opacity: 1;
+}
+
+.storms-option.is-wrong {
+    border-color: var(--st-red);
+    background: #f7e8e3;
+    opacity: 1;
+}
+
+.storms-letter {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #eee7d8;
+    color: var(--st-teal);
+    font-family: var(--st-kufi);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.storms-option.is-correct .storms-letter {
+    background: var(--st-teal);
+    color: var(--st-cream);
+}
+
+.storms-option.is-wrong .storms-letter {
+    background: var(--st-red);
+    color: var(--st-cream);
+}
+
+.storms-option-text { flex: 1 1 auto; }
+
+.storms-mark {
+    flex: 0 0 auto;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--st-teal);
+}
+
+.storms-option.is-wrong .storms-mark { color: var(--st-red); }
+
+/* Feedback */
+.storms-feedback { min-height: 30px; margin: 14px 0 16px; }
+
+.storms-hint {
+    margin: 0;
+    font-family: var(--st-kufi);
+    font-size: 11.5px;
+    color: var(--st-ink);
+    opacity: 0.5;
+}
+
+.storms-good,
+.storms-bad {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.storms-good { color: var(--st-teal); font-weight: 600; }
+.storms-bad { color: var(--st-red); font-weight: 600; }
+
+/* Score */
+.storms-total {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 0 6px;
+    font-family: var(--st-kufi);
+    color: var(--st-teal);
+}
+
+.storms-total b {
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.storms-total span {
+    font-size: 16px;
+    font-weight: 600;
+    opacity: 0.7;
+}
+
+.storms-verdict {
+    margin: 0 0 18px;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.storms-dots {
+    display: grid;
+    grid-template-columns: repeat(19, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 4px;
+}
+
+.storms-dot {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    background: #e7e0d2;
+}
+
+.storms-dot.is-right { background: var(--st-teal); }
+.storms-dot.is-wrong { background: var(--st-red); opacity: 0.75; }
+
+/* Her credit and the pack */
+.storms-credit {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid var(--st-rule);
+    text-align: center;
+}
+
+.storms-credit-name {
+    margin: 0 0 2px;
+    font-family: var(--st-kufi);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--st-teal);
+}
+
+.storms-credit-line {
+    margin: 0 0 16px;
+    font-size: 13px;
+    color: var(--st-ink);
+    opacity: 0.65;
+}
+
+.storms-buy {
+    background: var(--st-teal);
+    color: var(--st-cream);
+}
+
+.storms-buy:hover { background: #0d3130; }
+
+.storms-buy-note {
+    margin: 10px 0 0;
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: var(--st-ink);
+    opacity: 0.6;
+}
+
+.closing { margin-top: 26px; }
+
+@media (min-width: 768px) {
+    .card { padding: 36px 36px 56px; }
+    .storms-prompt { font-size: 22px; }
+    .storms-option { font-size: 17px; padding: 14px 18px; }
+    .storms-total b { font-size: 54px; }
+}
+
+</style>
+</head>
+<body>
+<main class="card">
+    <header class="head">
+        <h1>العواصف</h1>
+        <p class="fact">١٩ سؤالًا · خامس ابتدائي</p>
+        <p class="intro" id="intro">لعبة على درس العواصف لخامس ابتدائي: تسعة عشر سؤالًا، إجابة واحدة صحيحة لكل سؤال، والنتيجة في الآخر.</p>
+    </header>
+    <div class="storms" id="app"></div>
+    <footer class="closing">لا تسجيل ولا تحميل. اللعبة تعمل على الموبايل والكمبيوتر.</footer>
+</main>
+<script>
+const QUESTIONS = [{"section": "أولًا: العاصفة وكتلتا الهواء", "prompt": "ما تعريف العاصفة؟", "options": ["رياح خفيفة وسحب متفرقة", "اضطراب قوي في الجو، برياح سريعة وسحب كثيفة", "ارتفاع في درجة الحرارة في الصيف", "سحب كثيفة بلا مطر"], "answer": 1}, {"section": "أولًا: العاصفة وكتلتا الهواء", "prompt": "ماذا يسمى السطح الفاصل بين كتلة هواء دافئة وكتلة هواء باردة؟", "options": ["التكاثف", "الجبهة الهوائية", "القمة", "التيار الهابط"], "answer": 1}, {"section": "أولًا: العاصفة وكتلتا الهواء", "prompt": "لماذا يصعد الهواء الدافئ إلى أعلى؟", "options": ["لأنه أخف من الهواء البارد", "لأنه أثقل من الهواء البارد", "لأن الرياح تدفعه إلى أعلى", "لأن الضغط حوله يزيد"], "answer": 0}, {"section": "أولًا: العاصفة وكتلتا الهواء", "prompt": "ماذا يفعل الهواء البارد عند الجبهة؟", "options": ["يصعد فوق الهواء الدافئ", "يبقى في مكانه دون حركة", "ينزل ويبقى في الأسفل ويدفع الدافئ إلى أعلى", "يتحول إلى بخار ماء"], "answer": 2}, {"section": "ثانيًا: الخطوات الخمس", "prompt": "ما الخطوة الأولى في تكوّن العاصفة؟", "options": ["يتكاثف البخار فتتكون السحابة", "يصعد الهواء الدافئ الرطب إلى أعلى", "تكبر القطرات فتهبط مطرًا", "يتكون تيار هابط بارد"], "answer": 1}, {"section": "ثانيًا: الخطوات الخمس", "prompt": "ماذا يحدث للضغط حول الهواء عندما يصعد؟", "options": ["يقل الضغط", "يزيد الضغط", "لا يتغير", "يصبح صفرًا"], "answer": 0}, {"section": "ثانيًا: الخطوات الخمس", "prompt": "لماذا تنخفض درجة حرارة الهواء الصاعد؟", "options": ["لأنه يتمدد فتتباعد جزيئاته", "لأن الشمس تختفي خلف السحاب", "لأن المطر يبرده", "لأن الرياح تحمله بعيدًا"], "answer": 0}, {"section": "ثانيًا: الخطوات الخمس", "prompt": "تحول بخار الماء من غاز إلى قطرات ماء سائلة يسمى:", "options": ["التبخر", "التجمد", "التكاثف", "التمدد"], "answer": 2}, {"section": "ثانيًا: الخطوات الخمس", "prompt": "ما الخطوة الأخيرة في تكوّن العاصفة الرعدية؟", "options": ["يصعد الهواء الدافئ الرطب", "يقل الضغط فيتمدد الهواء", "يتكاثف البخار فتتكون السحابة", "تكبر القطرات وتهبط مطرًا"], "answer": 3}, {"section": "ثالثًا: قمة العاصفة والبرق والرعد", "prompt": "في قمة العاصفة، لماذا يكون الماء بلورات ثلج لا قطرات؟", "options": ["لأن الحرارة هناك تحت الصفر", "لأن الهواء هناك جاف", "لأن الرياح ضعيفة في الأعلى", "لأن الماء هناك مالح"], "answer": 0}, {"section": "ثالثًا: قمة العاصفة والبرق والرعد", "prompt": "ما سبب البرق؟", "options": ["ارتطام المطر بالأرض", "شحنات من تصادم الثلج والقطرات تتفريغ فجأة", "حرارة الشمس المنعكسة على السحابة", "احتكاك الرياح بالجبال"], "answer": 1}, {"section": "ثالثًا: قمة العاصفة والبرق والرعد", "prompt": "ما الرعد؟", "options": ["ضوء نراه في السماء", "صوت المطر الغزير", "موجة صوت من تمدد الهواء الذي سخّنه البرق", "صوت الرياح القوية"], "answer": 2}, {"section": "رابعًا: أنواع العواصف", "prompt": "أي العواصف أكثر شيوعًا على الأرض؟", "options": ["الإعصار الحلزوني", "العاصفة الثلجية", "العاصفة الرعدية", "العاصفة الرملية"], "answer": 2}, {"section": "رابعًا: أنواع العواصف", "prompt": "ما الذي يميز الإعصار القمعي؟", "options": ["دوامة واسعة فوق المحيط الدافئ", "دوران سحابة على شكل قمع، ورياح تزيد على ٥٠٠ كم/س", "مطر يتجمد على الأسطح", "غبار ورمال تقلل الرؤية"], "answer": 1}, {"section": "رابعًا: أنواع العواصف", "prompt": "ما العين في الإعصار الحلزوني؟", "options": ["أشد منطقة في العاصفة", "منطقة ضغط منخفض هادئة في مركز الإعصار", "أول سحابة تتكون في العاصفة", "الطرف الذي يلامس الأرض"], "answer": 1}, {"section": "رابعًا: أنواع العواصف", "prompt": "ما أخطر ما يسببه الإعصار الحلزوني على الشواطئ؟", "options": ["الأمواج العاتية وارتفاع مستوى الماء", "تساقط الثلج الكثيف", "الغبار والرمال", "انخفاض الرطوبة"], "answer": 0}, {"section": "رابعًا: أنواع العواصف", "prompt": "أي العواصف أكثر شيوعًا في المملكة العربية السعودية؟", "options": ["العاصفة الرملية", "العاصفة الثلجية", "الإعصار الحلزوني", "العاصفة الجليدية"], "answer": 0}, {"section": "خامسًا: تتبع العواصف", "prompt": "أي جهاز يتتبع سرعة الرياح واتجاهها وكميات الأمطار؟", "options": ["البارومتر", "كيس الرياح", "رادار دوبلر", "مقياس المطر"], "answer": 2}, {"section": "خامسًا: تتبع العواصف", "prompt": "ما وظيفة بالون الطقس؟", "options": ["يقيس سرعة الرياح قرب الأرض", "يرسل معلومات الجو العليا إلى المحطات", "يصوّر الغيوم من الفضاء", "يقيس كمية المطر في المحطة"], "answer": 1}];
+const LETTERS = ['أ', 'ب', 'ج', 'د'];
+const DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+const BUY_URL = 'https://halaby02.gumroad.com/l/storms-grade5-science';
+
+const ar = (value) => String(value).replace(/\d/g, (digit) => DIGITS[Number(digit)]);
+
+function verdict(score, total) {
+    const share = score / total;
+    if (share === 1) return 'كل الإجابات صح. درس العواصف عندك تمام.';
+    if (share >= 0.85) return 'نتيجة ممتازة. راجع السؤال أو السؤالين اللي غلطت فيهم وخلاص.';
+    if (share >= 0.6) return 'شغل حلو. راجع الدرس مرة تانية، وبعدها العبها من جديد.';
+    return 'يلا نراجع الدرس سوا، وبعدها العبها تاني.';
+}
+
+const total = QUESTIONS.length;
+let stage = 'start';
+let index = 0;
+let picked = null;
+let answers = [];
+
+const app = document.getElementById('app');
+const intro = document.getElementById('intro');
+
+function scoreNow() {
+    return answers.reduce((count, answer, position) => count + (answer === QUESTIONS[position].answer ? 1 : 0), 0);
+}
+
+function renderStart() {
+    return '<p class="storms-badge">لعبة الدرس</p>'
+        + '<p class="storms-lead">اختر إجابة واحدة لكل سؤال، وتعرف على طول إذا كانت صح ولا غلط. في الآخر تشوف نتيجتك من ١٩.</p>'
+        + '<button type="button" class="storms-primary" data-act="begin">ابدأ اللعبة</button>';
+}
+
+function renderPlay() {
+    const question = QUESTIONS[index];
+    const score = scoreNow();
+    const done = picked === null ? 0 : 1;
+    const percent = ((index + done) / total) * 100;
+    let options = '';
+    for (let i = 0; i < question.options.length; i++) {
+        const isAnswer = i === question.answer;
+        const isPicked = i === picked;
+        let state = '';
+        if (picked !== null) state = isAnswer ? ' is-correct' : (isPicked ? ' is-wrong' : ' is-muted');
+        let mark = '';
+        if (picked !== null && isAnswer) mark = '<span class="storms-mark" aria-hidden="true">✓</span>';
+        if (picked !== null && isPicked && !isAnswer) mark = '<span class="storms-mark" aria-hidden="true">✕</span>';
+        options += '<button type="button" class="storms-option' + state + '" data-act="pick" data-option="' + i + '" aria-pressed="' + (isPicked ? 'true' : 'false') + '">'
+            + '<span class="storms-letter" aria-hidden="true">' + LETTERS[i] + '</span>'
+            + '<span class="storms-option-text">' + question.options[i] + '</span>'
+            + mark
+            + '</button>';
+    }
+
+    let feedback = '<p class="storms-hint">اختر إجابة واحدة.</p>';
+    if (picked !== null && picked === question.answer) feedback = '<p class="storms-good">إجابة صحيحة.</p>';
+    if (picked !== null && picked !== question.answer) feedback = '<p class="storms-bad">الإجابة الصحيحة: ' + LETTERS[question.answer] + ' · ' + question.options[question.answer] + '</p>';
+
+    const next = picked === null ? '' : '<button type="button" class="storms-primary" data-act="next">'
+        + (index + 1 >= total ? 'شوف نتيجتك' : 'السؤال التالي') + '</button>';
+
+    return '<div class="storms-progress">'
+        + '<div class="storms-progress-line">'
+        + '<span class="storms-count">السؤال ' + ar(index + 1) + ' من ' + ar(total) + '</span>'
+        + '<span class="storms-score-live">صح: ' + ar(score) + '</span>'
+        + '</div>'
+        + '<div class="storms-bar" role="img" aria-label="السؤال ' + ar(index + 1) + ' من ' + ar(total) + '">'
+        + '<span class="storms-bar-fill" style="width: ' + percent + '%"></span>'
+        + '</div>'
+        + '</div>'
+        + '<p class="storms-section">' + question.section + '</p>'
+        + '<div class="storms-question"><span class="storms-chip" aria-hidden="true">' + ar(index + 1) + '</span>'
+        + '<h2 class="storms-prompt">' + question.prompt + '</h2></div>'
+        + '<div class="storms-options">' + options + '</div>'
+        + '<div class="storms-feedback" aria-live="polite">' + feedback + '</div>'
+        + next;
+}
+
+function renderDone() {
+    const score = scoreNow();
+    let dots = '';
+    for (let i = 0; i < QUESTIONS.length; i++) {
+        const right = answers[i] === QUESTIONS[i].answer;
+        dots += '<span class="storms-dot ' + (right ? 'is-right' : 'is-wrong') + '" title="السؤال ' + ar(i + 1) + '"></span>';
+    }
+    return '<p class="storms-badge">نتيجتك</p>'
+        + '<p class="storms-total"><b>' + ar(score) + '</b><span> من ' + ar(total) + '</span></p>'
+        + '<p class="storms-verdict">' + verdict(score, total) + '</p>'
+        + '<div class="storms-dots" aria-label="إجاباتك على الأسئلة">' + dots + '</div>'
+        + '<button type="button" class="storms-secondary" data-act="begin">العب مرة أخرى</button>'
+        + '<div class="storms-credit">'
+        + '<p class="storms-credit-name">من إعداد ريم محمود</p>'
+        + '<p class="storms-credit-line">مدرّسة علوم · المنهج السعودي للابتدائي</p>'
+        + '<a class="storms-buy" href="' + BUY_URL + '" target="_blank" rel="noopener noreferrer">حزمة الدرس كاملة</a>'
+        + '<p class="storms-buy-note">الحزمة ٣٣ صفحة: الشرح وأوراق العمل والأسئلة مع الإجابات.</p>'
+        + '</div>';
+}
+
+function render() {
+    intro.hidden = stage === 'play';
+    if (stage === 'start') app.innerHTML = renderStart();
+    else if (stage === 'play') app.innerHTML = renderPlay();
+    else app.innerHTML = renderDone();
+}
+
+app.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-act]');
+    if (!button) return;
+    const action = button.dataset.act;
+    if (action === 'begin') {
+        stage = 'play';
+        index = 0;
+        picked = null;
+        answers = [];
+        render();
+        return;
+    }
+    if (action === 'pick') {
+        if (picked !== null) return;
+        picked = Number(button.dataset.option);
+        answers[index] = picked;
+        render();
+        return;
+    }
+    if (action === 'next') {
+        if (picked === null) return;
+        if (index + 1 >= total) {
+            stage = 'done';
+        } else {
+            index += 1;
+            picked = null;
+        }
+        render();
+    }
+});
+
+render();
+</script>
+</body>
+</html>
